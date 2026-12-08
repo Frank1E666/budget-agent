@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -38,8 +39,12 @@ def run_check(task: dict, workspace: Path, check: Path, *, as_nobody: bool, time
     """'pass', 'fail' or 'timeout' for one check on one source tree."""
     env_spec = task.get("metadata", {}).get("exec_env", {})
     python = str(Path(env_spec["PATH"]) / "python") if "PATH" in env_spec else sys.executable
-    env = {"PATH": f"{Path(python).parent}:/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONDONTWRITEBYTECODE": "1",
-           "HOME": str(workspace), "PYTHONPATH": f"{workspace}/src:{workspace}"}
+    bin_path = str(Path(python).parent)
+    if os.name == "posix":
+        bin_path += ":/usr/bin:/bin"
+    env = {"PATH": bin_path, "LANG": "C.UTF-8",
+           "PYTHONDONTWRITEBYTECODE": "1", "HOME": str(workspace),
+           "PYTHONPATH": os.pathsep.join([str(workspace / "src"), str(workspace)])}
     command = [python, str(check)]
     if as_nobody:
         command = [*NOBODY, "env", "-i", *(f"{k}={v}" for k, v in env.items()), *command]

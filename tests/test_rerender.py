@@ -12,18 +12,19 @@ from budget_agent.schema import RunConfig
 from budget_agent.tasks import load_tasks
 
 ROOT = Path(__file__).resolve().parents[1]
-# Read, edit (a new revision), read again and test: the second request relabels the first read as stale.
+# Read, edit (a new revision), read again and diff: the second request relabels the first read as stale.
+# Diff observations are deterministic; unittest output includes wall-clock timings that differ per run.
 ACTIONS = [
     {"tool": "read_file", "path": "slugify.py"},
     {"tool": "edit_file", "path": "slugify.py", "old": "[^a-z]+", "new": "[^a-z0-9]+"},
     {"tool": "read_file", "path": "slugify.py"},
-    {"tool": "public_test"},
+    {"tool": "diff"},
     {"tool": "finish"},
 ]
 
 
 def run(tmp_path, labels, **config):
-    tmp_path = tmp_path / "_".join(f"{k}{v}" for k, v in sorted(config.items()))
+    # Each parametrized test already has its own tmp_path; keep Git's nested object paths short on Windows.
     task = load_tasks(ROOT / "tasks/local.jsonl", task_ids=["slugify-digits"])[0]
     counter = TokenCounter()
     result = run_task(task, RunConfig(revision_labels=labels, **config), tmp_path / labels,
