@@ -3,6 +3,7 @@ import importlib.util
 import json
 from pathlib import Path
 import shutil
+import sys
 
 import pytest
 
@@ -16,6 +17,23 @@ pytestmark = pytest.mark.skipif(shutil.which("git") is None, reason="git applies
 TASK = "owner__lib.abc123.func_basic__x1"
 ORIGINAL = "def first(items):\n    return items[0] if items else None\n"
 BUGGY = "def first(items):\n    return items[-1] if items else None\n"
+
+
+def test_check_can_import_both_source_layouts_and_find_python(tmp_path):
+    workspace = tmp_path / "workspace with spaces"
+    source = workspace / "src"
+    source.mkdir(parents=True)
+    (source / "hidden_src_fixture.py").write_text("VALUE = 7\n")
+    (workspace / "hidden_flat_fixture.py").write_text("VALUE = 11\n")
+    check = tmp_path / "check.py"
+    check.write_text(
+        "import shutil\n"
+        "from hidden_src_fixture import VALUE as src_value\n"
+        "from hidden_flat_fixture import VALUE as flat_value\n"
+        "assert (src_value, flat_value) == (7, 11)\n"
+        f"assert shutil.which({Path(sys.executable).name!r}) is not None\n"
+    )
+    assert regrade.run_check({}, workspace, check, as_nobody=False, timeout=10) == "pass"
 
 
 def patch(new):
