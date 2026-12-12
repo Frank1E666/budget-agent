@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding Agent · 代码修复的成本与可信度</title>
+<style>
+:root{--ink:#152e42;--dim:#496378;--rule:#d6e1e3;--teal:#006f63;--wash:#e6f3ee;--blue:#496c91;--red:#a24925;--mono:Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f7;color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:0 auto;padding:0 34px 50px}header,nav,.line,.actions,.labels{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:20px 0 16px;border-bottom:1px solid var(--rule);font-size:14px}.word{font:700 19px var(--mono);letter-spacing:-.4px}.word b{color:var(--teal)}
+a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}nav{justify-content:flex-start;gap:30px;overflow:auto;margin:10px 0 24px}
+button,select{cursor:pointer;color:var(--ink);background:white;font:inherit;font-size:15px;border:1px solid #bccbce;border-radius:6px;padding:6px 12px}
+button:hover,select:hover{border-color:var(--teal)}nav button{font-size:16px;white-space:nowrap;background:none;border:none;padding:10px 0;border-bottom:3px solid transparent;border-radius:0;color:var(--dim)}
+nav button[aria-pressed=true]{border-color:var(--teal);color:var(--teal);font-weight:700}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.1vw,38px);line-height:1.33;letter-spacing:-1px}h2{font-size:21px;line-height:1.5}h3{font-size:17px}p{margin-top:8px;color:var(--dim)}
+.lede{font-size:17px;margin:10px 0 23px}.eyebrow,small,.note,footer{font-size:14px;color:var(--dim)}.eyebrow{font:700 13px var(--mono);letter-spacing:1px;color:var(--teal);margin-bottom:7px}
+.panel{border:1px solid var(--rule);background:white;border-radius:10px;padding:24px 28px;margin:17px 0}.actions,.labels{justify-content:flex-start;flex-wrap:wrap}.labels{gap:7px 20px;color:var(--dim);font-size:14px}
+.controls{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:17px}
+.controls label{display:flex;gap:12px;align-items:center;font-size:15px;white-space:nowrap}input[type=range]{width:100%;accent-color:var(--teal);margin:0;cursor:pointer}
+output{font:700 19px var(--mono);color:var(--teal)}.duo{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;align-items:start;margin-top:20px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:20px 0}.totals div{border-left:2px solid var(--teal);padding-left:16px}
+.big,.figure{display:block;color:var(--teal);font-size:36px;letter-spacing:-.8px;line-height:1.42;font-weight:700}.figure{font-size:44px}
+.bar{height:12px;border-radius:2px;background:#eaf0f2;margin:6px 0 15px}.bar i{display:block;height:100%;background:var(--teal);border-radius:2px}
+.bar.muted i{background:#90a7b8}.bar.next i{background:var(--blue)}.meter{margin-top:14px}.meter .line{font-size:15px}.meter b{white-space:nowrap}.teal{color:var(--teal)}.warn{color:var(--red)}
+.callout{background:var(--wash);padding:18px 20px;border-radius:7px}.callout p{color:#285459;font-size:15px}.callout hr{border:0;border-top:1px solid #bcd7ce;margin:15px 0}
+.sub{margin:25px 0 10px}.lower{border-top:1px solid var(--rule);margin-top:20px;padding-top:15px}.switch{display:flex;gap:10px;align-items:center;margin:10px 0}input[type=checkbox]{accent-color:var(--teal);width:17px;height:17px;margin:0}
+code{font:95% var(--mono);font-weight:600}pre{background:#152e42;color:#eef7f3;border-radius:6px;font:14px/1.6 var(--mono);padding:18px;overflow:auto;max-width:100%}
+details{border-top:1px solid var(--rule);padding:14px 0}summary{cursor:pointer;color:var(--teal);font-weight:600}summary:hover{text-decoration:underline}
+.scroller{margin:12px 0;overflow:auto;max-height:365px}table{font-size:14px;text-align:left;border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:8px 12px;border-bottom:1px solid var(--rule)}th{position:sticky;top:0;background:#eaf0f2}td.reason{white-space:normal;min-width:240px;max-width:390px}
+.chart{display:block;width:100%;height:246px;margin:12px 0}.steps{display:flex;gap:18px;align-items:center;margin:12px 0}.steps label{white-space:nowrap}.legend{display:inline-block;width:14px;height:4px;vertical-align:middle;margin-right:4px}
+footer{margin-top:18px;overflow-wrap:anywhere}.nowrap{white-space:nowrap}.stats{display:flex;flex-wrap:wrap;gap:8px 27px}.stats b{font-size:19px}
+[hidden]{display:none!important}#manifest{overflow-wrap:anywhere;white-space:pre-wrap;font-size:12px}.item{display:grid;grid-template-columns:140px auto;gap:10px 16px;margin-top:12px;font-size:15px}.item span{color:var(--dim)}
+@media(max-width:780px){main{padding:0 16px 30px}.duo{grid-template-columns:1fr;gap:16px}.panel{padding:17px 14px}.controls{grid-template-columns:1fr auto;gap:12px}.controls label:nth-child(2){grid-row:2;grid-column:1/3}.controls label{gap:5px}select{max-width:175px}nav{gap:19px}nav button{font-size:15px}header{font-size:12px}.word{font-size:16px}.lede{font-size:16px}.totals{grid-template-columns:1fr;gap:12px}.totals div{display:flex;align-items:center;justify-content:space-between}.totals small{max-width:51%}.big{font-size:25px}.figure{font-size:35px}.meter .line{font-size:13px;gap:5px}.meter b{font-size:13px}.item{grid-template-columns:1fr;gap:4px}.chart{height:206px}.line{flex-wrap:wrap}.stats{gap:5px 12px}.stats b{font-size:16px}header a{white-space:nowrap}.eyebrow{font-size:12px}.controls button{padding:5px 8px}.callout{padding:15px}}
+@media(max-width:390px){nav{gap:12px}.controls select{max-width:126px}nav button{font-size:14px}.meter .line{display:block}.meter b{display:block}.item{font-size:14px}header span{font-size:11px}}
+h1,h2{text-wrap:balance}
+@media(max-width:480px){.controls select{max-width:140px}.lede br{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="word"><b>&gt;_</b> Coding Agent</div><span>SWE-smith · 离线报告　<a href="https://github.com/Frank1E666/budget-agent" target="_blank" rel="noopener">GitHub ↗</a></span></header>
+<nav aria-label="研究问题"><button data-view="budget">01　推理预算</button><button data-view="audit">02　补丁复核</button><button data-view="train">03　训练效率</button></nav>
+<section id="budget">
+<div class="eyebrow">01 / INFERENCE</div>
+<h1>修一道题，需要生成全部 8 份补丁吗？</h1>
+<p class="lede">把同一题的候选随机打乱。全量策略生成到上限，再从主动结束的候选中随机选一份。<br>早停策略遇到第一次 <code>finish</code> 就停。两组都先选补丁，再看评分。</p>
+<div class="panel">
+<div class="controls"><label>评测池<select id="pool" aria-label="切换评测池"></select></label>
+<label>每题上限 <input type="range" id="cap" min="1" max="8" value="8"><output for="cap" id="capout">8</output> 次</label><button id="reset">重置</button></div>
+<div class="duo">
+<div><h2>完成 96 道题的期望工作量</h2>
+<p class="labels"><span><i class="legend" style="background:#90a7b8"></i>生成到上限再选</span><span><i class="legend" style="background:var(--teal)"></i>首次 finish 即停</span></p>
+<div id="costs"></div></div>
+<div class="callout" aria-live="polite">
+<h3>两种策略的期望选中通过率</h3><strong class="figure" id="rate"></strong>
+<p id="single"></p><hr>
+<p id="explain"></p>
+<label class="switch" id="strictLabel"><input type="checkbox" id="strict">将有行为偏差的补丁计为失败</label>
+<p id="caveat"></p>
+</div></div>
+<div class="lower"><h3>如果按日志编号依次尝试</h3><p id="fixed"></p></div>
+</div>
+<p class="note">事后回放 · 6 个评测池重复使用同一批 96 题，合计 4,608 条历史尝试。数字不代表线上费用、实际提速或独立新题的通过率。</p>
+<p id="sourceBudget" class="note"></p>
+<h2 class="sub">为什么两组的期望相同？</h2>
+<p>全量策略从已主动结束的候选里等概率挑一个，若没有则从所有已生成的候选里等概率挑一个。均匀随机顺序下，每份主动结束的候选排在同类第一位的机会相同。没有人主动结束时，第一份也是均匀随机选中的。</p>
+<p>这些候选早已生成。一次真实请求里，串行采样可能比并行采样更慢。输入 token 包含重复的上下文，缓存命中率也会改变实际计算成本。</p>
+<h2 class="sub">同一评测池的全部预算</h2><div class="scroller" id="allcaps"></div>
+<details><summary>第十轮逐题核对 · 固定顺序，上限 8 次</summary><p>编号从 0 开始。没有主动结束的任务按规则选第 0 份。这里展示固定顺序，不随滑块变化。</p><div class="scroller" id="picks"></div></details>
+</section>
+<section id="audit" hidden>
+<div class="eyebrow">02 / VERIFICATION　·　R8</div>
+<h1>通过原测试的补丁，恢复了原有行为吗？</h1>
+<p class="lede">第八轮在 96 道题上生成 768 份候选。逐一核对已通过的候选，发现有些补丁能通过原测试，却改变了调用者依赖的行为。</p>
+<div class="totals" id="auditCounts"></div>
+<div class="panel"><h2>TinyDB 的只读字典应该怎样拒绝写入？</h2>
+<p><code>FrozenDict</code> 的契约要求写入时抛出 <code>TypeError</code>。这个候选保留了提前返回，调用 <code>clear()</code> 或 <code>popitem()</code> 时什么都没发生，调用方也没收到异常。</p>
+<div class="item" id="case"></div>
+<pre id="code"></pre>
+<p class="note">复核使用项目留存的运行回执和检查代码。原始补丁正文未随这条记录归档，本页没有重新执行补丁。</p>
+<div class="actions" id="caseLinks"></div></div>
+<h2>有多少误差会影响结论？</h2><p id="auditImpact"></p>
+<p id="auditLimits" class="note"></p>
+<h2 class="sub">按尝试追查偏差</h2><div class="actions"><select aria-label="过滤行为偏差" id="filter"><option value="all">所有偏差</option><option value="strong">严重偏差</option><option value="mild">轻微偏差</option><option value="fail">检查未通过</option><option value="timeout">检查超时</option></select><span id="rowCount"></span></div>
+<div class="scroller" id="auditList"></div>
+</section>
+<section id="train" hidden>
+<div class="eyebrow">03 / POST-TRAINING　·　R5 → R8</div>
+<h1>让采样和训练重叠，能省多少等待？</h1>
+<p class="lede">在同一张 A100 40GB 上，比较同步 GRPO 与流水线 GRPO 的历史记录。两轮各执行 29 步、1,856 次尝试、116 次更新。</p>
+<div class="panel"><div class="duo" style="margin-top:0">
+<div><h2>GRPO 阶段总耗时</h2><div id="times"></div><p id="waits" class="note"></p></div>
+<div class="callout"><h3>单卡实测用时降幅</h3><strong class="figure" id="savedTime"></strong><p id="timing_limit"></p></div></div></div>
+<h2 class="sub">加训过程中，什么时候开始失稳？</h2>
+<p>第七轮有 46 个训练批次。非法动作占比在第 27 和 28 步连续超过 4%，到第 43 步已超过 80%。这是对已完成训练的回看，拖动滑块核对分母与通过率。</p>
+<div class="panel"><div class="labels"><span><i class="legend" style="background:var(--red)"></i>非法动作占全部动作</span><span><i class="legend" style="background:var(--blue)"></i>本批已评分尝试通过率</span></div>
+<canvas id="curve" class="chart" role="img" aria-label="第七轮训练批次，非法动作比例升高，训练采样通过率波动。可用下方步数查看具体数据。"></canvas>
+<div class="steps"><label for="step">第 <output id="stepOut">28</output> 步</label><input id="step" type="range" min="0" max="45" value="28"></div>
+<div id="point" class="stats" aria-live="polite"></div></div>
+<p class="note">两条曲线的分母不同。批次组成会变化，训练通过率不能代替留出集指标。第 33 步没有更新，熵显示为缺失。</p>
+<p id="sourceTrain" class="note"></p>
+<h2 class="sub">六组留出集对照</h2><p>每一行均有自己的对照组。pass@1 是先在题内平均有效评分，再对 96 道题等权平均。点击轮次可查原始比较。</p>
+<div class="scroller" id="pairs"></div>
+<p class="note">区间按题配对自举。第八轮以 −2 个百分点为非劣界限，其余行检查提升。第一和第三轮核对汇总，第五、七、八、十轮可从逐次记录重算比较。</p>
+</section>
+<footer><details><summary>复现与来源 · SHA-256</summary>
+<p>在包含本报告脚本的源码目录中运行 <code>python -B scripts/build_evidence.py --check</code>。Python 3.11 及以上，仅用标准库。下列哈希标识生成时使用的文件。报告内的外链固定到原始数据版本，点击才会联网。</p>
+<pre id="manifest"></pre></details>
+Coding Agent　/　2026.12.12　·　历史实验与离线复算　·　页面不发起模型请求</footer>
+</main>
+<script id="archive" type="application/json">%%ARCHIVE%%</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('archive').textContent);
+const {pools,audit,training}=data;
+const pct=x=>(x*100).toFixed(2)+'%', num=x=>x.toLocaleString('en-US',{maximumFractionDigits:2}),
+sign=x=>(x>0?'+':'')+x.toFixed(2), esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const source=(file,name,line)=>'<a target="_blank" rel="noopener" href="https://github.com/Frank1E666/budget-agent/blob/'+data.revision+'/'+file+(line?'#L'+line:'')+'">'+esc(name)+' ↗</a>';
+const table=(id,fields,rows)=>{el(id).innerHTML='<table><thead><tr>'+fields.map(f=>'<th>'+f+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(cell=>'<td>'+cell+'</td>').join('')+'</tr>').join('')+'</tbody></table>'};
+const stat=(value,label)=>'<div><strong class="big">'+value+'</strong><small>'+label+'</small></div>';
+const bar=(x,style='')=>'<div class="bar '+style+'"><i style="width:'+Math.max(0,Math.min(100,x*100))+'%"></i></div>';
+const meter=(what,full,early)=>'<div class="meter"><div class="line"><span>'+what+'</span><b>'+num(full)+' → '+num(early)+'　<span class="teal">节省 '+pct(1-early/full)+'</span></b></div>'+bar(1,'muted')+bar(early/full)+'</div>';
+const poolNames={round10:'R10 · 加训',sft_round4:'R4 · SFT',round5:'R5 · 同步',round7:'R7 · 续训',round8:'R8 · 流水线',round9:'R9 · 回退'};
+for(const [key,label] of Object.entries(poolNames)) el('pool').add(new Option(label,key));
+function budget(){
+ const key=el('pool').value, pool=pools[key], cap=Number(el('cap').value), r=pool.curve[cap-1], f=r.fixed;
+ el('capout').value=cap;
+ const audited=pool.weak!==null;
+ el('strictLabel').hidden=!audited;
+ if(!audited) el('strict').checked=false;
+ const strict=el('strict').checked;
+ const rate=x=>strict?pct(x.strict):x.low===x.high?pct(x.low):pct(x.low)+' – '+pct(x.high);
+ el('costs').innerHTML=meter('尝试次数',r.full_attempts,r.attempts)+meter('输入 token',r.full_input_tokens,r.early_input_tokens)+meter('输出 token',r.full_output_tokens,r.early_output_tokens);
+ el('rate').textContent=rate(r);
+ el('rate').style.fontSize=r.low!==r.high?'26px':'';
+ el('single').textContent='随机只取一份为 '+rate(pool.curve[0])+'。在当前上限内，至少一次主动结束的概率为 '+pct(r.finish_probability)+'。';
+ el('explain').textContent='8 次尝试都没有主动结束的题有 '+pool.no_finish+' 道。此时全量策略随机选一份，早停策略选第一份。';
+ el('caveat').textContent=audited?'共 '+pool.weak+' 份通过补丁被标为有偏差。切换仅影响事后评分。':pool.ungraded?'2 次评分缺失，消耗照计。范围两端分别假设全部未通过或全部通过。':'本池按原评分统计，未套用其他轮的偏差标注。';
+ const passes=strict?f.strict_passes:f.passes;
+ el('fixed').textContent='共访问 '+f.attempts+' 条，选中 '+passes+' 份通过补丁'+(f.unknown?'，另有 '+f.unknown+' 份未知。':'（'+pct(passes/pool.tasks)+'）。')+'输入 '+num(f.input_tokens)+'、输出 '+num(f.output_tokens)+' token。固定顺序是一次回放，和上面的随机期望可能不同。';
+ el('sourceBudget').innerHTML=source(pool.source,'逐次记录')+'　'+source('docs/data/selection/results.json','旧选择器，仅含已评分记录')+(audited?'　'+source('docs/data/round10/original_check.json','源码复核'):'');
+ table('allcaps',['上限','期望尝试','输入 token','输出 token','期望选中通过率'],pool.curve.map(x=>[x.cap,num(x.attempts),num(x.early_input_tokens),num(x.early_output_tokens),rate(x)]));
+}
+for(const id of ['pool','cap','strict'])el(id).oninput=budget;
+el('reset').onclick=()=>{el('pool').value='round10';el('cap').value='8';el('strict').checked=false;budget()};
+table('picks',['任务','访问次数','选中编号','结束状态','原评分','行为偏差'],pools.round10.fixed_picks.map(x=>[esc(x.task_id),x.visits,x.sample,esc(x.status),x.resolved?'通过':'未通过',x.weak?'有':'—']));
+budget();
+const s=audit.summary, e=audit.example, sources=audit.sources;
+el('auditCounts').innerHTML=stat(s.resolved+' / '+s.attempts,'原测试通过的尝试')+stat(s.weak+' / '+s.resolved,'通过后发现行为偏差')+stat(s.weak_tasks+' 道','涉及的不同题目');
+el('case').innerHTML='<span>原测试</span><b class="teal">通过 · 样本 '+e.sample+' · '+e.steps+' 步 · '+e.elapsed_seconds+' 秒</b><span>独立检查</span><b class="warn">原始实现通过，注入缺陷的版本和候选补丁均失败</b>';
+el('code').textContent=e.check_source;
+const rowLinks=r=>[source(sources.attempts,'尝试',r.attempt_line),source(sources.audit,'标注',r.audit_line),source(sources.checks,'复评',r.check_line)].join('　');
+el('caseLinks').innerHTML=rowLinks(e)+source(e.check_path,'检查源码');
+el('auditImpact').textContent='原测试通过的 '+s.resolved+' 份中，'+s.exact+' 份与原始实现一致，'+s.equivalent+' 份被判行为等价，余下 '+s.mild+' 份有轻微偏差、'+s.strong+' 份有严重偏差。将两类偏差全部按失败计，pass@1 从 '+pct(s.pass_at_1)+' 变为 '+pct(s.strict_pass_at_1)+'。这是对判定口径的敏感性分析。';
+el('auditLimits').textContent='有对应隐藏检查的 '+s.hidden_total+' 份通过补丁里，'+s.hidden.pass+' 份通过、'+s.hidden.fail+' 份未通过、'+s.hidden.timeout+' 份超时。超时单列，偏差等级来自源码复核。原样与等价两类只有汇总记录。';
+function filter(){
+ const f=el('filter').value,rows=audit.weak_patches.filter(r=>f==='all'||[r.level,r.check].includes(f));
+ el('rowCount').textContent=rows.length+' 条记录';
+ table('auditList',['任务 / 样本','程度','隐藏检查','复核原文','来源'],rows.map(r=>[esc(r.task_id)+' / '+r.sample,r.level==='strong'?'严重':'轻微',r.check==='timeout'?'超时':'未通过',esc(r.reason),rowLinks(r)]));
+ el('auditList').querySelectorAll('td:nth-child(4)').forEach(td=>td.className='reason');
+}
+el('filter').oninput=filter;
+filter();
+const t=training.timing, pairs=training.comparisons, compare=pairs['8'];
+el('times').innerHTML=['5','8'].map(n=>'<div class="meter"><div class="line">'+(n==='5'?'R5　同步':'R8　流水线')+'<b>'+num(t[n].seconds)+' 秒</b></div>'+bar(t[n].seconds/t['5'].seconds,n==='5'?'muted':'')+'</div>').join('');
+el('waits').textContent='采样阻塞等待从 '+num(t['5'].wait_seconds)+' 秒降至 '+num(t['8'].wait_seconds)+' 秒。流水线中采样与更新有重叠，等待的降幅不能直接当成总用时的降幅。';
+el('savedTime').textContent=t.saved_pct.toFixed(2)+'%';
+el('timing_limit').textContent='节约 '+num(t.saved_seconds)+' 秒。通过率差值的 95% 区间为 ['+sign(compare.low)+', '+sign(compare.high)+'] 个百分点。通过预设的非劣检验，仍不能断言准确率提高。';
+el('sourceTrain').innerHTML=source('docs/data/round7/behaviour.json','动作日志')+'　'+source('docs/data/round7/grpo_metrics.jsonl','逐步指标')+'　'+source('docs/data/round5/steps.jsonl','同步耗时')+'　'+source('docs/data/round8/steps.jsonl','流水线耗时');
+const labels={1:'RFT',3:'GRPO 25 步',5:'GRPO 29 步',7:'继续训练',8:'流水线',10:'增加新题'};
+table('pairs',['轮次','每题尝试','基线 → 候选','差值 [95% CI] · 百分点','结论'],Object.entries(pairs).map(([n,x])=>[source(x.source,'R'+n+' · '+labels[n]),x.attempts_per_task,x.baseline.toFixed(2)+'% → '+x.candidate.toFixed(2)+'%',sign(x.delta)+' ['+sign(x.low)+', '+sign(x.high)+']',({improved:'提升',non_inferior:'非劣',no_detectable_change:'未检出提升'})[x.verdict]]));
+function draw(){
+ const i=Number(el('step').value), curve=training.curve, row=curve[i];
+ el('stepOut').value=i;
+ el('point').innerHTML='<span>非法动作 <b class="warn">'+row.invalid_actions+' / '+row.actions+'（'+row.invalid_pct.toFixed(2)+'%）</b></span><span>通过率 <b>'+row.pass_pct.toFixed(2)+'%</b></span><span>熵 <b>'+(row.entropy===null?'无更新':row.entropy.toFixed(3))+'</b></span>';
+ const cv=el('curve'),ctx=cv.getContext('2d'),w=cv.clientWidth,h=cv.clientHeight,d=window.devicePixelRatio||1;
+ cv.width=w*d;cv.height=h*d;ctx.scale(d,d);
+ const x=j=>40+(w-57)*j/(curve.length-1), y=v=>12+(h-40)*(1-v/100);
+ function line(a,b,c,d,color){ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+ ctx.font='12px Segoe UI, sans-serif';ctx.fillStyle='#496378';ctx.textAlign='right';
+ for(const v of [0,25,50,75,100]){line(x(0),y(v),x(45),y(v),'#dce5e8');ctx.fillText(v+'%',33,y(v)+4)}
+ ctx.textAlign='center';
+ for(const j of [0,9,18,27,36,45])ctx.fillText(j,x(j),h-6);
+ ctx.setLineDash([4,4]);line(x(i),y(0),x(i),y(100),'#243c54');ctx.setLineDash([]);
+ for(const [k,c] of [['pass_pct','#496c91'],['invalid_pct','#a24925']]){
+  ctx.lineWidth=2.25;ctx.strokeStyle=c;ctx.beginPath();curve.forEach((pt,j)=>ctx.lineTo(x(j),y(pt[k])));ctx.stroke();
+  ctx.fillStyle=c;ctx.beginPath();ctx.arc(x(i),y(row[k]),5,0,2*Math.PI);ctx.fill();
+ }
+}
+el('step').oninput=draw;
+const buttons=Array.from(document.querySelectorAll('nav button'));
+function show(){
+ const view=buttons.some(btn=>'#'+btn.dataset.view===location.hash)?location.hash.slice(1):'budget';
+ for(const btn of buttons){
+  const active=btn.dataset.view===view;
+  btn.setAttribute('aria-pressed',String(active));el(btn.dataset.view).hidden=!active;
+ }
+ if(view==='train')draw();
+ window.scrollTo(0,0);
+}
+buttons.forEach(btn=>btn.onclick=()=>{history.replaceState(null,'','#'+btn.dataset.view);show()});
+window.addEventListener('hashchange',show);
+window.addEventListener('resize',()=>{if(!el('train').hidden)draw()});
+el('manifest').textContent=data.revision+'\n\n'+Object.entries(data.sha256).map(([name,sha])=>name+'\n'+sha).join('\n\n');
+show();
+</script>
+</body>
+</html>

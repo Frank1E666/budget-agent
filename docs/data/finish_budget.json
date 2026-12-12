@@ -1,0 +1,1936 @@
+{
+  "round10": {
+    "source": "docs/data/selection/round10_eval.jsonl",
+    "tasks": 96,
+    "ungraded": 0,
+    "no_finish": 21,
+    "weak": 25,
+    "graded_only": 0.21145833333333333,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.2669270833333333,
+        "low": 0.14583333333333334,
+        "high": 0.14583333333333334,
+        "strict": 0.11328125,
+        "early_input_tokens": 23388663.875,
+        "full_input_tokens": 23388663.875,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 91745.125,
+        "full_output_tokens": 91745.125,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 24810640,
+          "output_tokens": 92497,
+          "passes": 11,
+          "strict_passes": 10,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 166.375,
+        "full_attempts": 192,
+        "finish_probability": 0.3932291666666667,
+        "low": 0.1715029761904762,
+        "high": 0.1715029761904762,
+        "strict": 0.13020833333333334,
+        "early_input_tokens": 42842558.51785714,
+        "full_input_tokens": 46777327.75,
+        "saved_input_tokens": 0.08411701611456113,
+        "early_output_tokens": 166579.42857142858,
+        "full_output_tokens": 183490.25,
+        "saved_output_tokens": 0.09216196189482229,
+        "fixed": {
+          "attempts": 172,
+          "input_tokens": 46616523,
+          "output_tokens": 178849,
+          "passes": 14,
+          "strict_passes": 12,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 224.625,
+        "full_attempts": 288,
+        "finish_probability": 0.49311755952380953,
+        "low": 0.18694196428571427,
+        "high": 0.18694196428571427,
+        "strict": 0.14087301587301587,
+        "early_input_tokens": 59207694.46428572,
+        "full_input_tokens": 70165991.625,
+        "saved_input_tokens": 0.15617675895297778,
+        "early_output_tokens": 229438.10714285713,
+        "full_output_tokens": 275235.375,
+        "saved_output_tokens": 0.1663931021117575,
+        "fixed": {
+          "attempts": 235,
+          "input_tokens": 66177936,
+          "output_tokens": 249418,
+          "passes": 15,
+          "strict_passes": 13,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 273.2857142857143,
+        "full_attempts": 384,
+        "finish_probability": 0.5747023809523809,
+        "low": 0.19709821428571428,
+        "high": 0.19709821428571428,
+        "strict": 0.14734623015873016,
+        "early_input_tokens": 73015708.07142857,
+        "full_input_tokens": 93554655.5,
+        "saved_input_tokens": 0.21953955491366683,
+        "early_output_tokens": 282617.66785714286,
+        "full_output_tokens": 366980.5,
+        "saved_output_tokens": 0.22988369175707468,
+        "fixed": {
+          "attempts": 287,
+          "input_tokens": 79010744,
+          "output_tokens": 302668,
+          "passes": 17,
+          "strict_passes": 15,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 314.1142857142857,
+        "full_attempts": 480,
+        "finish_probability": 0.6419270833333334,
+        "low": 0.20364583333333333,
+        "high": 0.20364583333333333,
+        "strict": 0.15106646825396827,
+        "early_input_tokens": 84692315.18928571,
+        "full_input_tokens": 116943319.375,
+        "saved_input_tokens": 0.2757832115428124,
+        "early_output_tokens": 327825.08214285714,
+        "full_output_tokens": 458725.625,
+        "saved_output_tokens": 0.2853569448123655,
+        "fixed": {
+          "attempts": 328,
+          "input_tokens": 89972757,
+          "output_tokens": 347384,
+          "passes": 18,
+          "strict_passes": 15,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 348.4892857142857,
+        "full_attempts": 576,
+        "finish_probability": 0.6975446428571428,
+        "low": 0.20773809523809525,
+        "high": 0.20773809523809525,
+        "strict": 0.15298859126984127,
+        "early_input_tokens": 94589155.91547619,
+        "full_input_tokens": 140331983.25,
+        "saved_input_tokens": 0.3259615254851307,
+        "early_output_tokens": 366415.0523809524,
+        "full_output_tokens": 550470.75,
+        "saved_output_tokens": 0.3343605407172817,
+        "fixed": {
+          "attempts": 364,
+          "input_tokens": 100530251,
+          "output_tokens": 386536,
+          "passes": 18,
+          "strict_passes": 15,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 377.525,
+        "full_attempts": 672,
+        "finish_probability": 0.7434895833333334,
+        "low": 0.21015625000000002,
+        "high": 0.21015625000000002,
+        "strict": 0.15373263888888888,
+        "early_input_tokens": 103004727.1297619,
+        "full_input_tokens": 163720647.125,
+        "saved_input_tokens": 0.37085072079443804,
+        "early_output_tokens": 399514.9095238095,
+        "full_output_tokens": 642215.875,
+        "saved_output_tokens": 0.37791181271591967,
+        "fixed": {
+          "attempts": 394,
+          "input_tokens": 108994816,
+          "output_tokens": 419406,
+          "passes": 18,
+          "strict_passes": 15,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 402.15,
+        "full_attempts": 768,
+        "finish_probability": 0.78125,
+        "low": 0.21145833333333333,
+        "high": 0.21145833333333333,
+        "strict": 0.15373263888888888,
+        "early_input_tokens": 110198874.7547619,
+        "full_input_tokens": 187109311.0,
+        "saved_input_tokens": 0.41104547835803906,
+        "early_output_tokens": 428083.4095238095,
+        "full_output_tokens": 733961.0,
+        "saved_output_tokens": 0.41674910584648295,
+        "fixed": {
+          "attempts": 420,
+          "input_tokens": 114362791,
+          "output_tokens": 446609,
+          "passes": 18,
+          "strict_passes": 15,
+          "unknown": 0
+        }
+      }
+    ],
+    "fixed_picks": [
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__4ho5rovv",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__5kzv0kej",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__5pn9f8oq",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__dsudit38",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__effl2cbb",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__rdclwp0z",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__ry45x01y",
+        "visits": 5,
+        "sample": 4,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.combine_file__x41e9c6r",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__4zw03ae8",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__cd2paqnl",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": true,
+        "weak": true
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__f6o2umxg",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__l1k52ldw",
+        "visits": 8,
+        "sample": 7,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__nmozl9jz",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__qxj5nfce",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__runaw0la",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__t1925j1w",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__vmczuypc",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__vrlfk4ah",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_basic__yu58rsyg",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.func_pm_remove_loop__1n9mtdu1",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.lm_rewrite__3w49srf1",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.lm_rewrite__5dco695y",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.lm_rewrite__7qswkxro",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "Suor__funcy.207a7810.lm_rewrite__qrn2iqnb",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.combine_file__3dpezncq",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.combine_file__417c3yvo",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.combine_file__jtga1vqq",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.combine_file__y7vvdg7n",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.combine_file__z5zcpcux",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__0grznk3s",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__1z83hnoa",
+        "visits": 8,
+        "sample": 7,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__68y76uqd",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__gmh96j96",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__iic1wwmi",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_basic__qlgy79aj",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_class_rm_base__gur4ywiy",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_ctrl_invert_if__cenwfijp",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_ctrl_invert_if__icyyrein",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_remove_assign__wlpbew8z",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_remove_cond__i5pq0aey",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_remove_cond__icenoom9",
+        "visits": 7,
+        "sample": 6,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.func_pm_remove_wrapper__6y7b6806",
+        "visits": 8,
+        "sample": 7,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.lm_rewrite__58grwkl8",
+        "visits": 7,
+        "sample": 6,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.lm_rewrite__a8do5ku4",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.lm_rewrite__lsfxpz35",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.lm_rewrite__wkz2cddi",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.lm_rewrite__ykh7t6yo",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "hukkin__tomli.443a0c1b.pr_229",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.combine_file__jazd42k6",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.combine_file__u5cpp3ld",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.combine_file__yhs3584c",
+        "visits": 8,
+        "sample": 7,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__14zi5tov",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__532t36or",
+        "visits": 5,
+        "sample": 4,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__cbp08cox",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__dsxx74o9",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__frecbuo1",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__gqknew3c",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__je80jwkd",
+        "visits": 8,
+        "sample": 7,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__wcejy6g0",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__xewv2osl",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__y4v6gmc4",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__ygx94buj",
+        "visits": 5,
+        "sample": 4,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_basic__ywz5imrv",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_class_rm_funcs__s05hyh19",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_ctrl_invert_if__dhlrwy9y",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_ctrl_shuffle__2gk7hfpy",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_ctrl_shuffle__6c6nhbz9",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_ctrl_shuffle__gdcca93w",
+        "visits": 5,
+        "sample": 4,
+        "status": "finished",
+        "resolved": true,
+        "weak": true
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_ctrl_shuffle__lqjyurqa",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.func_pm_remove_assign__n0bmzz7c",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.lm_rewrite__aw3iev6a",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "msiemens__tinydb.10644a0e.lm_rewrite__eu4jtf9q",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__0i1oecyo",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": true
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__1rvyujmy",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__83wal9im",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__9g4tu6ec",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__agjn8p50",
+        "visits": 7,
+        "sample": 6,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__dinxi9qb",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__j0z3z0co",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__n82xet5j",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__phgp6xdp",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__pscr9axd",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__sn4f6p3d",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__u30gcrhh",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_basic__x110b8lc",
+        "visits": 2,
+        "sample": 1,
+        "status": "finished",
+        "resolved": true,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_ctrl_shuffle__588ltq64",
+        "visits": 7,
+        "sample": 6,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_ctrl_shuffle__ckf9bzo4",
+        "visits": 1,
+        "sample": 0,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_remove_assign__34l01bak",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_remove_cond__208g0pe1",
+        "visits": 8,
+        "sample": 0,
+        "status": "max_steps",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_remove_cond__k4df18dk",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.func_pm_remove_cond__kpbvg5hc",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.lm_rewrite__0o73tmpp",
+        "visits": 3,
+        "sample": 2,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.lm_rewrite__42oz7l1m",
+        "visits": 8,
+        "sample": 0,
+        "status": "stuck",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.lm_rewrite__5nho0njg",
+        "visits": 4,
+        "sample": 3,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.lm_rewrite__c7o7ez5s",
+        "visits": 6,
+        "sample": 5,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      },
+      {
+        "task_id": "r1chardj0n3s__parse.30da9e4f.lm_rewrite__s3kgcck3",
+        "visits": 5,
+        "sample": 4,
+        "status": "finished",
+        "resolved": false,
+        "weak": false
+      }
+    ]
+  },
+  "sft_round4": {
+    "source": "docs/data/selection/round4_relabel_sft.jsonl",
+    "tasks": 96,
+    "ungraded": 0,
+    "no_finish": 52,
+    "weak": null,
+    "graded_only": 0.1521577380952381,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.12630208333333334,
+        "low": 0.06901041666666667,
+        "high": 0.06901041666666667,
+        "strict": null,
+        "early_input_tokens": 14617603.0,
+        "full_input_tokens": 14617603.0,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 69836.375,
+        "full_output_tokens": 69836.375,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 13097278,
+          "output_tokens": 75324,
+          "passes": 9,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 179.875,
+        "full_attempts": 192,
+        "finish_probability": 0.20498511904761904,
+        "low": 0.10063244047619047,
+        "high": 0.10063244047619047,
+        "strict": null,
+        "early_input_tokens": 27811297.01785714,
+        "full_input_tokens": 29235206.0,
+        "saved_input_tokens": 0.04870528301195687,
+        "early_output_tokens": 132652.23214285713,
+        "full_output_tokens": 139672.75,
+        "saved_output_tokens": 0.05026404833543319,
+        "fixed": {
+          "attempts": 180,
+          "input_tokens": 27043594,
+          "output_tokens": 134601,
+          "passes": 14,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 256.19642857142856,
+        "full_attempts": 288,
+        "finish_probability": 0.265625,
+        "low": 0.12053571428571429,
+        "high": 0.12053571428571429,
+        "strict": null,
+        "early_input_tokens": 39931508.875,
+        "full_input_tokens": 43852809.0,
+        "saved_input_tokens": 0.08941958826400376,
+        "early_output_tokens": 190359.7976190476,
+        "full_output_tokens": 209509.125,
+        "saved_output_tokens": 0.09140092289990898,
+        "fixed": {
+          "attempts": 254,
+          "input_tokens": 38088653,
+          "output_tokens": 185744,
+          "passes": 15,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 326.69642857142856,
+        "full_attempts": 384,
+        "finish_probability": 0.31547619047619047,
+        "low": 0.13374255952380953,
+        "high": 0.13374255952380953,
+        "strict": null,
+        "early_input_tokens": 51200820.5,
+        "full_input_tokens": 58470412.0,
+        "saved_input_tokens": 0.12432940441740004,
+        "early_output_tokens": 243925.79404761904,
+        "full_output_tokens": 279345.5,
+        "saved_output_tokens": 0.12679533392297693,
+        "fixed": {
+          "attempts": 324,
+          "input_tokens": 49091044,
+          "output_tokens": 236540,
+          "passes": 15,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 392.4107142857143,
+        "full_attempts": 480,
+        "finish_probability": 0.3578869047619047,
+        "low": 0.14229910714285715,
+        "high": 0.14229910714285715,
+        "strict": null,
+        "early_input_tokens": 61762565.97857143,
+        "full_input_tokens": 73088015.0,
+        "saved_input_tokens": 0.15495630879328948,
+        "early_output_tokens": 293975.21904761903,
+        "full_output_tokens": 349181.875,
+        "saved_output_tokens": 0.1581028681754486,
+        "fixed": {
+          "attempts": 389,
+          "input_tokens": 59681000,
+          "output_tokens": 298810,
+          "passes": 15,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 454.05357142857144,
+        "full_attempts": 576,
+        "finish_probability": 0.39508928571428575,
+        "low": 0.14769345238095238,
+        "high": 0.14769345238095238,
+        "strict": null,
+        "early_input_tokens": 71708639.2345238,
+        "full_input_tokens": 87705618.0,
+        "saved_input_tokens": 0.18239400314671061,
+        "early_output_tokens": 340970.14166666666,
+        "full_output_tokens": 419018.25,
+        "saved_output_tokens": 0.18626422198396686,
+        "fixed": {
+          "attempts": 450,
+          "input_tokens": 69719328,
+          "output_tokens": 347886,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 512.125,
+        "full_attempts": 672,
+        "finish_probability": 0.4283854166666667,
+        "low": 0.15085565476190477,
+        "high": 0.15085565476190477,
+        "strict": null,
+        "early_input_tokens": 81101883.87738095,
+        "full_input_tokens": 102323221.0,
+        "saved_input_tokens": 0.2073951241489852,
+        "early_output_tokens": 385275.3380952381,
+        "full_output_tokens": 488854.625,
+        "saved_output_tokens": 0.2118815729824831,
+        "fixed": {
+          "attempts": 507,
+          "input_tokens": 78439171,
+          "output_tokens": 390316,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 567.0,
+        "full_attempts": 768,
+        "finish_probability": 0.4583333333333333,
+        "low": 0.1521577380952381,
+        "high": 0.1521577380952381,
+        "strict": null,
+        "early_input_tokens": 89996166.25238095,
+        "full_input_tokens": 116940824.0,
+        "saved_input_tokens": 0.2304127577176902,
+        "early_output_tokens": 427213.2130952381,
+        "full_output_tokens": 558691.0,
+        "saved_output_tokens": 0.23533185053054717,
+        "fixed": {
+          "attempts": 560,
+          "input_tokens": 88276471,
+          "output_tokens": 430028,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      }
+    ]
+  },
+  "round5": {
+    "source": "docs/data/selection/round5_eval.jsonl",
+    "tasks": 96,
+    "ungraded": 2,
+    "no_finish": 57,
+    "weak": null,
+    "graded_only": 0.20138888888888887,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.16276041666666666,
+        "low": 0.12239583333333333,
+        "high": 0.125,
+        "strict": null,
+        "early_input_tokens": 20129493.625,
+        "full_input_tokens": 20129493.625,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 107670.25,
+        "full_output_tokens": 107670.25,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 20727458,
+          "output_tokens": 100150,
+          "passes": 9,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 176.375,
+        "full_attempts": 192,
+        "finish_probability": 0.2265625,
+        "low": 0.15234375,
+        "high": 0.15625,
+        "strict": null,
+        "early_input_tokens": 38646292.125,
+        "full_input_tokens": 40258987.25,
+        "saved_input_tokens": 0.04005801524478236,
+        "early_output_tokens": 206291.0892857143,
+        "full_output_tokens": 215340.5,
+        "saved_output_tokens": 0.042023728533581495,
+        "fixed": {
+          "attempts": 180,
+          "input_tokens": 38762857,
+          "output_tokens": 205832,
+          "passes": 12,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 250.625,
+        "full_attempts": 288,
+        "finish_probability": 0.27157738095238093,
+        "low": 0.16784474206349206,
+        "high": 0.17305307539682538,
+        "strict": null,
+        "early_input_tokens": 56035251.97619048,
+        "full_input_tokens": 60388480.875,
+        "saved_input_tokens": 0.07208707415277438,
+        "early_output_tokens": 299153.66071428574,
+        "full_output_tokens": 323010.75,
+        "saved_output_tokens": 0.07385849940199907,
+        "fixed": {
+          "attempts": 253,
+          "input_tokens": 55790272,
+          "output_tokens": 296365,
+          "passes": 12,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 320.55357142857144,
+        "full_attempts": 384,
+        "finish_probability": 0.30773809523809526,
+        "low": 0.17811259920634923,
+        "high": 0.18462301587301588,
+        "strict": null,
+        "early_input_tokens": 72526954.48690476,
+        "full_input_tokens": 80517974.5,
+        "saved_input_tokens": 0.09924516932669791,
+        "early_output_tokens": 387487.0142857143,
+        "full_output_tokens": 430681.0,
+        "saved_output_tokens": 0.10029229456206723,
+        "fixed": {
+          "attempts": 324,
+          "input_tokens": 73242571,
+          "output_tokens": 378556,
+          "passes": 13,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 387.0107142857143,
+        "full_attempts": 480,
+        "finish_probability": 0.33816964285714285,
+        "low": 0.1857018849206349,
+        "high": 0.1935143849206349,
+        "strict": null,
+        "early_input_tokens": 88265466.45119047,
+        "full_input_tokens": 100647468.125,
+        "saved_input_tokens": 0.12302347892578469,
+        "early_output_tokens": 472025.8821428571,
+        "full_output_tokens": 538351.25,
+        "saved_output_tokens": 0.12320091735115857,
+        "fixed": {
+          "attempts": 392,
+          "input_tokens": 88798413,
+          "output_tokens": 457232,
+          "passes": 15,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 450.5464285714286,
+        "full_attempts": 576,
+        "finish_probability": 0.36421130952380953,
+        "low": 0.19153025793650794,
+        "high": 0.20064484126984128,
+        "strict": null,
+        "early_input_tokens": 103354024.79047619,
+        "full_input_tokens": 120776961.75,
+        "saved_input_tokens": 0.1442571224435012,
+        "early_output_tokens": 553288.530952381,
+        "full_output_tokens": 646021.5,
+        "saved_output_tokens": 0.14354471027298477,
+        "fixed": {
+          "attempts": 458,
+          "input_tokens": 105676716,
+          "output_tokens": 539669,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 511.58214285714286,
+        "full_attempts": 672,
+        "finish_probability": 0.38671875,
+        "low": 0.19618055555555555,
+        "high": 0.2065972222222222,
+        "strict": null,
+        "early_input_tokens": 117873869.27261905,
+        "full_input_tokens": 140906455.375,
+        "saved_input_tokens": 0.16346011998586862,
+        "early_output_tokens": 631667.6202380953,
+        "full_output_tokens": 753691.75,
+        "saved_output_tokens": 0.16190190454108688,
+        "fixed": {
+          "attempts": 520,
+          "input_tokens": 122584124,
+          "output_tokens": 623224,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 570.4571428571429,
+        "full_attempts": 768,
+        "finish_probability": 0.40625,
+        "low": 0.20008680555555555,
+        "high": 0.21180555555555555,
+        "strict": null,
+        "early_input_tokens": 131894978.77261905,
+        "full_input_tokens": 161035949.0,
+        "saved_input_tokens": 0.18095940942590993,
+        "early_output_tokens": 707480.1202380953,
+        "full_output_tokens": 861362.0,
+        "saved_output_tokens": 0.17864948739543274,
+        "fixed": {
+          "attempts": 579,
+          "input_tokens": 133821923,
+          "output_tokens": 718626,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 2
+        }
+      }
+    ]
+  },
+  "round7": {
+    "source": "docs/data/selection/round7_eval.jsonl",
+    "tasks": 96,
+    "ungraded": 0,
+    "no_finish": 78,
+    "weak": null,
+    "graded_only": 0.1875,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.10807291666666667,
+        "low": 0.10807291666666667,
+        "high": 0.10807291666666667,
+        "strict": null,
+        "early_input_tokens": 29315764.875,
+        "full_input_tokens": 29315764.875,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 2725106.25,
+        "full_output_tokens": 2725106.25,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 29471029,
+          "output_tokens": 2820231,
+          "passes": 10,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 181.625,
+        "full_attempts": 192,
+        "finish_probability": 0.13058035714285715,
+        "low": 0.13058035714285715,
+        "high": 0.13058035714285715,
+        "strict": null,
+        "early_input_tokens": 57875789.071428575,
+        "full_input_tokens": 58631529.75,
+        "saved_input_tokens": 0.01288966332268393,
+        "early_output_tokens": 5380066.035714285,
+        "full_output_tokens": 5450212.5,
+        "saved_output_tokens": 0.012870409050236953,
+        "fixed": {
+          "attempts": 182,
+          "input_tokens": 58304409,
+          "output_tokens": 5433880,
+          "passes": 13,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 265.0892857142857,
+        "full_attempts": 288,
+        "finish_probability": 0.14639136904761904,
+        "low": 0.14639136904761904,
+        "high": 0.14639136904761904,
+        "strict": null,
+        "early_input_tokens": 85934254.19642857,
+        "full_input_tokens": 87947294.625,
+        "saved_input_tokens": 0.022889168304208507,
+        "early_output_tokens": 7986479.285714285,
+        "full_output_tokens": 8175318.75,
+        "saved_output_tokens": 0.0230987280203252,
+        "fixed": {
+          "attempts": 265,
+          "input_tokens": 84987887,
+          "output_tokens": 7966109,
+          "passes": 14,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 347.0357142857143,
+        "full_attempts": 384,
+        "finish_probability": 0.15848214285714285,
+        "low": 0.15848214285714285,
+        "high": 0.15848214285714285,
+        "strict": null,
+        "early_input_tokens": 113613623.60714285,
+        "full_input_tokens": 117263059.5,
+        "saved_input_tokens": 0.031121786421214326,
+        "early_output_tokens": 10556214.42142857,
+        "full_output_tokens": 10900425.0,
+        "saved_output_tokens": 0.031577720921104446,
+        "fixed": {
+          "attempts": 347,
+          "input_tokens": 113486103,
+          "output_tokens": 10565862,
+          "passes": 15,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 427.82142857142856,
+        "full_attempts": 480,
+        "finish_probability": 0.1681547619047619,
+        "low": 0.1681547619047619,
+        "high": 0.1681547619047619,
+        "strict": null,
+        "early_input_tokens": 140995418.56785715,
+        "full_input_tokens": 146578824.375,
+        "saved_input_tokens": 0.03809148989255462,
+        "early_output_tokens": 13097198.67142857,
+        "full_output_tokens": 13625531.25,
+        "saved_output_tokens": 0.03877519113769812,
+        "fixed": {
+          "attempts": 428,
+          "input_tokens": 140208422,
+          "output_tokens": 13056799,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 507.67857142857144,
+        "full_attempts": 576,
+        "finish_probability": 0.1759672619047619,
+        "low": 0.1759672619047619,
+        "high": 0.1759672619047619,
+        "strict": null,
+        "early_input_tokens": 168142273.16904762,
+        "full_input_tokens": 175894589.25,
+        "saved_input_tokens": 0.044073647256618886,
+        "early_output_tokens": 15615568.65952381,
+        "full_output_tokens": 16350637.5,
+        "saved_output_tokens": 0.044956585972638075,
+        "fixed": {
+          "attempts": 507,
+          "input_tokens": 169065891,
+          "output_tokens": 15734374,
+          "passes": 18,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 586.7857142857143,
+        "full_attempts": 672,
+        "finish_probability": 0.18229166666666666,
+        "low": 0.18229166666666666,
+        "high": 0.18229166666666666,
+        "strict": null,
+        "early_input_tokens": 195104031.63333333,
+        "full_input_tokens": 205210354.125,
+        "saved_input_tokens": 0.0492485992471442,
+        "early_output_tokens": 18116189.998809524,
+        "full_output_tokens": 19075743.75,
+        "saved_output_tokens": 0.050302298236234,
+        "fixed": {
+          "attempts": 585,
+          "input_tokens": 195589045,
+          "output_tokens": 18163211,
+          "passes": 18,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 665.2857142857143,
+        "full_attempts": 768,
+        "finish_probability": 0.1875,
+        "low": 0.1875,
+        "high": 0.1875,
+        "strict": null,
+        "early_input_tokens": 221917884.13333333,
+        "full_input_tokens": 234526119.0,
+        "saved_input_tokens": 0.05376047205499812,
+        "early_output_tokens": 20602659.873809524,
+        "full_output_tokens": 21800850.0,
+        "saved_output_tokens": 0.054960706861910236,
+        "fixed": {
+          "attempts": 663,
+          "input_tokens": 221144231,
+          "output_tokens": 20539339,
+          "passes": 18,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      }
+    ]
+  },
+  "round8": {
+    "source": "docs/data/selection/round8_eval.jsonl",
+    "tasks": 96,
+    "ungraded": 0,
+    "no_finish": 37,
+    "weak": null,
+    "graded_only": 0.18194444444444444,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.23958333333333334,
+        "low": 0.14322916666666666,
+        "high": 0.14322916666666666,
+        "strict": null,
+        "early_input_tokens": 15041620.25,
+        "full_input_tokens": 15041620.25,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 90120.25,
+        "full_output_tokens": 90120.25,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 14410318,
+          "output_tokens": 89427,
+          "passes": 13,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 169.0,
+        "full_attempts": 192,
+        "finish_probability": 0.3344494047619047,
+        "low": 0.16145833333333334,
+        "high": 0.16145833333333334,
+        "strict": null,
+        "early_input_tokens": 27767491.535714287,
+        "full_input_tokens": 30083240.5,
+        "saved_input_tokens": 0.07697804245143447,
+        "early_output_tokens": 166782.60714285713,
+        "full_output_tokens": 180240.5,
+        "saved_output_tokens": 0.0746663089435663,
+        "fixed": {
+          "attempts": 164,
+          "input_tokens": 26093386,
+          "output_tokens": 161572,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 232.89285714285714,
+        "full_attempts": 288,
+        "finish_probability": 0.4058779761904762,
+        "low": 0.17001488095238096,
+        "high": 0.17001488095238096,
+        "strict": null,
+        "early_input_tokens": 38967306.48214286,
+        "full_input_tokens": 45124860.75,
+        "saved_input_tokens": 0.13645591732617457,
+        "early_output_tokens": 234869.85119047618,
+        "full_output_tokens": 270360.75,
+        "saved_output_tokens": 0.13127237888459709,
+        "fixed": {
+          "attempts": 226,
+          "input_tokens": 37722389,
+          "output_tokens": 231367,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 289.92857142857144,
+        "full_attempts": 384,
+        "finish_probability": 0.4632440476190476,
+        "low": 0.17447916666666666,
+        "high": 0.17447916666666666,
+        "strict": null,
+        "early_input_tokens": 48990669.72142857,
+        "full_input_tokens": 60166481.0,
+        "saved_input_tokens": 0.185748129071591,
+        "early_output_tokens": 296124.9761904762,
+        "full_output_tokens": 360481.0,
+        "saved_output_tokens": 0.17852819929351005,
+        "fixed": {
+          "attempts": 280,
+          "input_tokens": 48494273,
+          "output_tokens": 291908,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 341.45714285714286,
+        "full_attempts": 480,
+        "finish_probability": 0.5111607142857143,
+        "low": 0.17723214285714287,
+        "high": 0.17723214285714287,
+        "strict": null,
+        "early_input_tokens": 58053718.885714285,
+        "full_input_tokens": 75208101.25,
+        "saved_input_tokens": 0.22809221452437234,
+        "early_output_tokens": 351684.50476190477,
+        "full_output_tokens": 450601.25,
+        "saved_output_tokens": 0.2195216840567913,
+        "fixed": {
+          "attempts": 332,
+          "input_tokens": 58301969,
+          "output_tokens": 339510,
+          "passes": 16,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 388.3857142857143,
+        "full_attempts": 576,
+        "finish_probability": 0.5517113095238095,
+        "low": 0.17915426587301586,
+        "high": 0.17915426587301586,
+        "strict": null,
+        "early_input_tokens": 66310500.385714285,
+        "full_input_tokens": 90249721.5,
+        "saved_input_tokens": 0.2652553461263115,
+        "early_output_tokens": 402390.52857142856,
+        "full_output_tokens": 540721.5,
+        "saved_output_tokens": 0.25582665277517436,
+        "fixed": {
+          "attempts": 380,
+          "input_tokens": 67549961,
+          "output_tokens": 397645,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 431.4214285714286,
+        "full_attempts": 672,
+        "finish_probability": 0.5859375,
+        "low": 0.1806423611111111,
+        "high": 0.1806423611111111,
+        "strict": null,
+        "early_input_tokens": 73885990.01071429,
+        "full_input_tokens": 105291341.75,
+        "saved_input_tokens": 0.2982709804748567,
+        "early_output_tokens": 448946.58214285714,
+        "full_output_tokens": 630841.75,
+        "saved_output_tokens": 0.288337238074593,
+        "fixed": {
+          "attempts": 424,
+          "input_tokens": 76928136,
+          "output_tokens": 445932,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 471.1714285714286,
+        "full_attempts": 768,
+        "finish_probability": 0.6145833333333334,
+        "low": 0.18194444444444444,
+        "high": 0.18194444444444444,
+        "strict": null,
+        "early_input_tokens": 80888990.51071429,
+        "full_input_tokens": 120332962.0,
+        "saved_input_tokens": 0.32779024827200465,
+        "early_output_tokens": 491983.95714285714,
+        "full_output_tokens": 720962.0,
+        "saved_output_tokens": 0.3176007096867004,
+        "fixed": {
+          "attempts": 464,
+          "input_tokens": 82944907,
+          "output_tokens": 481673,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      }
+    ]
+  },
+  "round9": {
+    "source": "docs/data/selection/round9_eval.jsonl",
+    "tasks": 96,
+    "ungraded": 0,
+    "no_finish": 64,
+    "weak": null,
+    "graded_only": 0.1996527777777778,
+    "curve": [
+      {
+        "cap": 1,
+        "attempts": 96.0,
+        "full_attempts": 96,
+        "finish_probability": 0.13020833333333334,
+        "low": 0.10807291666666667,
+        "high": 0.10807291666666667,
+        "strict": null,
+        "early_input_tokens": 17326393.625,
+        "full_input_tokens": 17326393.625,
+        "saved_input_tokens": 0.0,
+        "early_output_tokens": 76949.75,
+        "full_output_tokens": 76949.75,
+        "saved_output_tokens": 0.0,
+        "fixed": {
+          "attempts": 96,
+          "input_tokens": 17153420,
+          "output_tokens": 77467,
+          "passes": 10,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 2,
+        "attempts": 179.5,
+        "full_attempts": 192,
+        "finish_probability": 0.18191964285714288,
+        "low": 0.13932291666666666,
+        "high": 0.13932291666666666,
+        "strict": null,
+        "early_input_tokens": 33619349.46428572,
+        "full_input_tokens": 34652787.25,
+        "saved_input_tokens": 0.029822645383721147,
+        "early_output_tokens": 148347.69642857142,
+        "full_output_tokens": 153899.5,
+        "saved_output_tokens": 0.0360742144804147,
+        "fixed": {
+          "attempts": 181,
+          "input_tokens": 33792161,
+          "output_tokens": 148073,
+          "passes": 13,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 3,
+        "attempts": 258.0357142857143,
+        "full_attempts": 288,
+        "finish_probability": 0.2193080357142857,
+        "low": 0.15786210317460317,
+        "high": 0.15786210317460317,
+        "strict": null,
+        "early_input_tokens": 49170268.327380955,
+        "full_input_tokens": 51979180.875,
+        "saved_input_tokens": 0.054039184541479046,
+        "early_output_tokens": 216227.7619047619,
+        "full_output_tokens": 230849.25,
+        "saved_output_tokens": 0.06333781935716964,
+        "fixed": {
+          "attempts": 261,
+          "input_tokens": 50178508,
+          "output_tokens": 218869,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 4,
+        "attempts": 332.98214285714283,
+        "full_attempts": 384,
+        "finish_probability": 0.24970238095238095,
+        "low": 0.17095734126984127,
+        "high": 0.17095734126984127,
+        "strict": null,
+        "early_input_tokens": 64108192.51309524,
+        "full_input_tokens": 69305574.5,
+        "saved_input_tokens": 0.07499226468290454,
+        "early_output_tokens": 281295.79761904763,
+        "full_output_tokens": 307799.0,
+        "saved_output_tokens": 0.0861055506384113,
+        "fixed": {
+          "attempts": 334,
+          "input_tokens": 64231285,
+          "output_tokens": 281057,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 5,
+        "attempts": 405.0107142857143,
+        "full_attempts": 480,
+        "finish_probability": 0.275297619047619,
+        "low": 0.18074156746031747,
+        "high": 0.18074156746031747,
+        "strict": null,
+        "early_input_tokens": 78521458.56666666,
+        "full_input_tokens": 86631968.125,
+        "saved_input_tokens": 0.09362028514267162,
+        "early_output_tokens": 344004.3226190476,
+        "full_output_tokens": 384748.75,
+        "saved_output_tokens": 0.1058987907847716,
+        "fixed": {
+          "attempts": 405,
+          "input_tokens": 78786742,
+          "output_tokens": 341388,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 6,
+        "attempts": 474.58214285714286,
+        "full_attempts": 576,
+        "finish_probability": 0.2972470238095238,
+        "low": 0.1883060515873016,
+        "high": 0.1883060515873016,
+        "strict": null,
+        "early_input_tokens": 92480833.93571429,
+        "full_input_tokens": 103958361.75,
+        "saved_input_tokens": 0.11040504699263132,
+        "early_output_tokens": 404696.30476190476,
+        "full_output_tokens": 461698.5,
+        "saved_output_tokens": 0.1234619459194588,
+        "fixed": {
+          "attempts": 474,
+          "input_tokens": 92664309,
+          "output_tokens": 400188,
+          "passes": 17,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 7,
+        "attempts": 542.0464285714286,
+        "full_attempts": 672,
+        "finish_probability": 0.31640625,
+        "low": 0.19444444444444445,
+        "high": 0.19444444444444445,
+        "strict": null,
+        "early_input_tokens": 106043293.48928571,
+        "full_input_tokens": 121284755.375,
+        "saved_input_tokens": 0.12566675703462693,
+        "early_output_tokens": 463639.3226190476,
+        "full_output_tokens": 538648.25,
+        "saved_output_tokens": 0.13925400738042382,
+        "fixed": {
+          "attempts": 542,
+          "input_tokens": 106511270,
+          "output_tokens": 463172,
+          "passes": 18,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      },
+      {
+        "cap": 8,
+        "attempts": 607.6714285714286,
+        "full_attempts": 768,
+        "finish_probability": 0.3333333333333333,
+        "low": 0.1996527777777778,
+        "high": 0.1996527777777778,
+        "strict": null,
+        "early_input_tokens": 119255346.73928571,
+        "full_input_tokens": 138611149.0,
+        "saved_input_tokens": 0.13964102022351965,
+        "early_output_tokens": 521050.5726190476,
+        "full_output_tokens": 615598.0,
+        "saved_output_tokens": 0.1535863134398624,
+        "fixed": {
+          "attempts": 607,
+          "input_tokens": 119462289,
+          "output_tokens": 520926,
+          "passes": 18,
+          "strict_passes": null,
+          "unknown": 0
+        }
+      }
+    ]
+  }
+}
