@@ -1,12 +1,24 @@
-# Budget Agent
+# Coding Agent · Repairing code under an inference budget
 
-[中文](README.md) · **A verifiable environment and training loop for post-training coding agents.** Evaluation, rejection-sampling fine-tuning (RFT) and GRPO share one agent harness and one isolated grader. Every experiment ran on a single A100-40GB, and every conclusion was tested against criteria frozen before the run.
+The agent searches a Python repository, edits files, runs tests and submits a patch. An isolated grader applies the patch to a clean workspace. Evaluation, rejection-sampling fine-tuning (RFT) and GRPO share the same execution harness.
 
-- **Training results**: RFT took a 1.5B student from 0.26% to 6.25% held-out pass@1; GRPO on top of it gained +5.47 points in two independent runs, and the best policy reached 14.58% (+7.68 over the SFT student, 95% CI [+3.78, +12.11]).
-- **Reward integrity**: five grading distortions an RL policy could exploit were found and fixed; all 827 passing patches were reviewed and compared with the source before the bug was injected, and 11 executable hidden checks agree with the manual verdicts.
-- **Systems**: prefix packing cut training time per turn by 36%; pipelined GRPO passed a non-inferiority test (12.6% faster on one GPU); chunked log-probabilities fit a 3B student next to vLLM on the same card.
-- **Test-time selection**: with 8 samples per task, picking one only by whether the agent itself finished raises the best policy from 14.58% to 21.15% (+6.56, 95% CI [+3.40, +10.29]; a pre-registered offline analysis), and it holds in all six evaluation pools.
-- **Stability**: the share of invalid actions flagged a policy collapse about 9 steps before entropy did, while the reward showed nothing; a guard now stops and rolls back automatically. Three ways of training further did not raise held-out pass@1, and the records say so.
+[**Download the offline report and replay kit (308 KiB)**](https://github.com/Frank1E666/budget-agent/raw/refs/heads/main/docs/CodingAgent-replay.zip) · [Agent loop](src/budget_agent/runner.py) · [Raw results](docs/data/) · [中文](README.md)
+
+Unzip and open `docs/coding-agent.html` in a browser. The interactive report is in Chinese. It includes eight inference budgets, patch audits and a 46-step training trace. Run `python -B scripts/build_evidence.py --check` with Python 3.11+ from the extracted directory to reproduce the report offline.
+
+## What changed?
+
+- **Repair quality.** On 96 SWE-smith tasks from four held-out repositories, RFT raised the 1.5B student's pass@1 from **0.26% to 6.25%**. Two GRPO runs each gained **5.47 percentage points** over their respective baselines. [All comparisons](#results)
+- **Training time.** Overlapping rollouts and training on one A100 40GB reduced the GRPO stage from **11,157 to 9,755 seconds (−12.57%)** for the same workload. The result met the prespecified non-inferiority margin. [Round 8](docs/EXPERIMENT_GRPO_ROUND8.md)
+- **Grading quality.** Comparing passing patches with the original implementation identified behavioral deviations in **33 of 110** passing patches in round 8. For instance, a TinyDB patch silently accepted writes that should raise `TypeError`. [Attempt](docs/data/selection/round8_eval.jsonl#L33) · [Hidden check](tasks/hidden_checks/msiemens__tinydb.10644a0e.func_basic__xewv2osl.py) · [Regrade](docs/data/round8/hidden_regrade.json#L147)
+
+## Do we need to generate all eight patches?
+
+We replayed **4,608 historical attempts** from six pools on the same 96 tasks. A batch policy selects uniformly among finished candidates, falling back to all candidates when none finished. A sequential policy stops at the first `finish` and otherwise picks the first attempt after reaching the cap. Neither uses grades to select.
+
+Under a uniform random ordering of the same finite pool, both rules give each patch the same selection probability across policies. At a cap of eight in round 10, the expected selected pass rate was **21.15%** for both policies. Early stopping reduced expected attempts from **768 to 402.15** and expected input tokens by **41.10%**. In round 7 only 18 tasks had a finished candidate and the estimated input reduction was **5.38%**. Online latency and cost remain unmeasured.
+
+[Original selection study](docs/ANALYSIS_FINISH_SELECTOR.md) · [Retrospective budget analysis](docs/FINISH_BUDGET.md) · [Implementation](scripts/finish_budget.py) · [All six pools](docs/data/finish_budget.json)
 
 ## Results
 

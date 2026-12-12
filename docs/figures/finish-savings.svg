@@ -1,0 +1,70 @@
+<svg width="100%" viewBox="0 0 680 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title description">
+  <title id="title">早停能减少多少输入 token？</title>
+  <desc id="description">每题上限八次。横条是均匀随机顺序下相对全量生成的期望输入降幅，统一刻度从零到百分之五十。</desc>
+  <style>
+    text {font: 14px system-ui, -apple-system, sans-serif; dominant-baseline: central; fill: #444441; font-variant-numeric: tabular-nums}
+    .head text {font-size: 12px; fill: #5f5e5a}
+    .label, .value {font-weight: 500}
+    .value {fill: #0f6e56}
+    .bar {fill: #0f6e56}
+    .track {fill: #e1f5ee}
+    @media (prefers-color-scheme: dark) {
+      text {fill: #f1efe8}
+      .head text {fill: #d3d1c7}
+      .value {fill: #9fe1cb}
+      .bar {fill: #5dcaa5}
+      .track {fill: #085041}
+    }
+  </style>
+  <g class="head" transform="translate(0 48)">
+    <text x="40">评测池</text>
+    <text x="210" text-anchor="end">至少一次主动结束</text>
+    <text x="246">0%</text>
+    <text x="396" text-anchor="middle">25%</text>
+    <text x="546" text-anchor="end">50%</text>
+    <text x="640" text-anchor="end">输入降幅</text>
+  </g>
+  <path d="M40 68H640" fill="none" stroke="#b4b2a9" stroke-width=".5"/>
+  <g transform="translate(0 90)">
+    <text x="40" class="label">R10 · 加训</text>
+    <text x="210" text-anchor="end">75 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="246.63" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">41.10%</text>
+  </g>
+  <g transform="translate(0 120)">
+    <text x="40" class="label">R8 · 流水线</text>
+    <text x="210" text-anchor="end">59 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="196.67" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">32.78%</text>
+  </g>
+  <g transform="translate(0 150)">
+    <text x="40" class="label">R4 · SFT</text>
+    <text x="210" text-anchor="end">44 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="138.25" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">23.04%</text>
+  </g>
+  <g transform="translate(0 180)">
+    <text x="40" class="label">R5 · 同步</text>
+    <text x="210" text-anchor="end">39 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="108.58" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">18.10%</text>
+  </g>
+  <g transform="translate(0 210)">
+    <text x="40" class="label">R9 · 回退</text>
+    <text x="210" text-anchor="end">32 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="83.78" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">13.96%</text>
+  </g>
+  <g transform="translate(0 240)">
+    <text x="40" class="label">R7 · 续训</text>
+    <text x="210" text-anchor="end">18 / 96</text>
+    <rect x="246" y="-5" width="300" height="10" rx="4" class="track"/>
+    <rect x="246" y="-5" width="32.26" height="10" rx="4" class="bar"/>
+    <text x="640" text-anchor="end" class="value">5.38%</text>
+  </g>
+</svg>

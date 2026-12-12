@@ -1,24 +1,39 @@
 # Coding Agent · 在有限预算内修复代码
 
-[English](README.en.md) · [离线交互报告](docs/coding-agent.html) · [逐题回放](docs/FINISH_BUDGET.md) · [技术复盘](docs/TECH_REPORT.md) · [执行入口](src/budget_agent/runner.py)
+给定一个有缺陷的 Python 仓库，Agent 搜索代码、编辑文件、运行测试并提交补丁。独立评分器在干净的工作区重新验证补丁。评测、拒绝采样微调（RFT）和 GRPO 共用这套执行环境。
 
-给定一份有缺陷的 Python 仓库，Agent 在预算内定位问题、修改代码并提交补丁。独立评分器在隔离环境中验证结果，同一套执行和评分逻辑用于评测、拒绝采样微调（RFT）和 GRPO。
+[**下载交互演示与复现包（308 KiB）**](https://github.com/Frank1E666/budget-agent/raw/refs/heads/main/docs/CodingAgent-replay.zip)　·　[代码入口](src/budget_agent/runner.py)　·　[实验数据](docs/data/)　·　[技术复盘](docs/TECH_REPORT.md)　·　[English](README.en.md)
+
+> 解压后双击 `docs/coding-agent.html`。可切换 8 档预算、检查误判样本、回看 46 步训练曲线。演示无需安装依赖、配置密钥或连接 GPU。
+
+## 这个项目验证了什么？
+
+- **修复能力**　从 SWE-smith 的 12 个 Python 仓库构建 288 道任务，留出 4 个仓库共 96 题。1.5B 学生模型经 RFT 后，pass@1 从 **0.26% 提高到 6.25%**。两轮 GRPO 相对各自基线均提高 **5.47 个百分点**。[训练结果](#结果)
+- **单卡训练效率**　在 A100 40GB 上，让下一批采样与当前批次的训练重叠。相同工作量下，GRPO 阶段从 **11,157 秒缩短至 9,755 秒（−12.57%）**，通过率达到预设的非劣标准。[同步与流水线对照](docs/EXPERIMENT_GRPO_ROUND8.md)
+- **评分可信度**　第八轮有 110 份补丁通过原测试。对照注入缺陷前的源码，发现其中 **33 份**仍有行为偏差，集中在 8 道题。[逐份复核记录](docs/data/round8/original_check.json)
 
 ## 一道题需要生成全部 8 份补丁吗？
 
-在第十轮的 96 道留出题上，随机取一份补丁的通过率为 **14.58%**。优先从主动结束的候选中挑选一份，期望选中通过率为 **21.15%**。[原始选择实验](docs/ANALYSIS_FINISH_SELECTOR.md)预先登记了这一比较。
+如果 Agent 已经主动调用 `finish`，能否直接提交这份补丁？用六组历史记录共 **4,608 次尝试**回放两种策略。每组都是同一批 96 题，每题最多 8 次。
 
-进一步[回放 6 个池的 4,608 条历史尝试](docs/FINISH_BUDGET.md)。若候选顺序均匀随机，首次主动结束就停与生成完再挑有相同的选择分布。第十轮期望尝试量从 **768 降至 402.15**，输入 token 减少 **41.10%**。第七轮有 78 道题从未主动结束，输入只减少 **5.38%**。这组新增分析衡量固定候选上的工作量，线上延迟、费用和新题效果仍待实测。
+1. **全量生成**。先生成 8 份，再从主动结束的候选中随机选一份。若没有候选主动结束，就从全部候选中随机选。
+2. **首次结束即停**。按随机顺序逐份尝试，遇到第一个主动结束的候选就停。若 8 次都没有，就选第一份。
 
-[![第十轮推理预算回放，随机顺序期望与固定顺序结果](docs/figures/finish-budget.png)](docs/FINISH_BUDGET.md)
+两种策略都在选定后才查看评分。固定候选集合并均匀随机打乱顺序后，两种策略对同一份补丁的选中概率相同。第十轮两种策略的期望选中通过率均为 **21.15%**，早停使期望尝试量从 **768 次降至 402.15 次**。
 
-下载 [coding-agent.html](docs/coding-agent.html) 在浏览器中打开，可切换评测池和预算、追查 33 份行为偏差补丁、查看 46 步训练曲线。在仓库根目录执行 `python -B scripts/build_evidence.py --check` 可从归档重建并核对报告。需要 Python 3.11+，无需模型或 GPU。
+[![每题上限 8 次时，相对全量生成的期望输入 token 降幅。第十轮 41.10%，第七轮 5.38%。](docs/figures/finish-savings.svg)](docs/FINISH_BUDGET.md)
 
-## 三个工程问题
+**收益取决于模型的结束行为。** 第十轮有 75 道题至少一次主动结束，预计少用 41.10% 的输入 token。第七轮只有 18 道题，预计只少用 5.38%。这些是事后回放估算，线上延迟和费用仍待实测。
 
-- **测试通过就算修好了吗？** 第八轮 110 份通过补丁中有 33 份被标出行为偏差。例如 TinyDB 的只读字典保留了静默返回，遗漏应抛出的异常。[检查代码](tasks/hidden_checks/msiemens__tinydb.10644a0e.func_basic__xewv2osl.py) · [关联原评分、源码复核和隐藏检查](scripts/replay_patch_audit.py)
-- **采样和训练能并行多少？** 相同工作量下，单卡 A100 40GB 的 GRPO 阶段从 11,157 秒缩短到 9,755 秒（−12.57%）。通过率达到预设的非劣门槛，未证明显著提高。[第八轮](docs/EXPERIMENT_GRPO_ROUND8.md)
-- **继续训练会更好吗？** 两轮 GRPO 各比对应基线高 5.47 个百分点。继续训练时，非法动作占比在第 27、28 步连续超过 4%，第 43 步达到 82.98%。后续回退评估未检出额外提升。[训练回执](scripts/training_evidence.py) · [第九轮](docs/EXPERIMENT_GRPO_ROUND9.md)
+[推导与固定顺序回放](docs/FINISH_BUDGET.md)　·　[原始选择实验](docs/ANALYSIS_FINISH_SELECTOR.md)　·　[早停实现](scripts/finish_budget.py)　·　[六组结果 JSON](docs/data/finish_budget.json)
+
+## 为什么测试通过了，补丁仍然有问题？
+
+以 TinyDB 的只读字典 `FrozenDict` 为例。调用 `clear()` 和 `popitem()` 应该抛出 `TypeError`。一份补丁让这两个操作静默返回，字典内容虽然没变，调用者却收不到异常。原测试给它判了通过，隐藏检查捕获了遗漏。
+
+[原始尝试](docs/data/selection/round8_eval.jsonl#L33) → [源码复核](docs/data/round8/original_check.json#L87) → [隐藏检查](tasks/hidden_checks/msiemens__tinydb.10644a0e.func_basic__xewv2osl.py) → [复评结果](docs/data/round8/hidden_regrade.json#L147)
+
+第八轮将轻微和严重偏差都计为失败时，pass@1 从 **14.32% 变为 10.03%**。这是对评分口径的敏感性分析。[复核脚本](scripts/replay_patch_audit.py)分别列出检查失败、超时与复核结论。
 
 ## 结果
 
@@ -84,6 +99,23 @@ flowchart LR
   - 偏差和事故都写进实验记录，例如试跑里一个变量覆盖的 bug、一次以为已停止的后台任务覆盖了服务器文件。
 
 ## 快速开始
+
+### 离线复现报告
+
+下载[交互演示与复现包](https://github.com/Frank1E666/budget-agent/raw/refs/heads/main/docs/CodingAgent-replay.zip)并完整解压，打开 `docs/coding-agent.html`。在解压目录或仓库根目录执行以下命令，可用 32 份归档输入重新计算并核对报告及结果 JSON。需要 Python 3.11 或更高版本，仅使用标准库。
+
+```bash
+python -B scripts/build_evidence.py --check
+```
+
+<details>
+<summary>展开查看预算控制面板预览</summary>
+
+![交互报告展示随机期望、固定顺序结果和行为偏差敏感性分析](docs/figures/finish-budget.png)
+
+</details>
+
+### 在本地运行一次脚本化修复
 
 只需 CPU：
 
